@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تسجيل الدخول</title>
+<body style="background:#111;color:white;font-family:Arial;padding:25px">
+<h2>تسجيل الدخول</h2>
+{% with messages = get_flashed_messages() %}
+{% for m in messages %}<p>{{m}}</p>{% endfor %}
+{% endwith %}
+<form method="POST">
+<input name="username" placeholder="اسم المستخدم" required>
+<input name="password" type="password" placeholder="كلمة المرور" required>
+<button>دخول</button>
+</form>
+</body>
+</html>

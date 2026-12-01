@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AL YAMAN STORE</title>
+<style>
+body{background:#101010;color:white;font-family:Arial;margin:0;padding:20px}
+header{text-align:center;color:#e5bd69;padding:20px}
+.card{background:#202020;border:1px solid #b68b35;border-radius:15px;padding:15px;margin:12px 0}
+input,button{padding:12px;border-radius:8px;border:0;margin:5px 0}
+input{width:90%}
+button{background:#c49a42;color:black;font-weight:bold}
+a{color:#e5bd69}
+</style>
+</head>
+<body>
+<header>
+<h1>AL YAMAN STORE</h1>
+<p>متجرك للشحن والألعاب الرقمية</p>
+<a href="/login">تسجيل الدخول</a> |
+<a href="/register">إنشاء حساب</a> |
+<a href="/logout">خروج</a>
+</header>
+
+{% with messages = get_flashed_messages() %}
+{% for message in messages %}
+<p>{{ message }}</p>
+{% endfor %}
+{% endwith %}
+
+<h2>🎮 الألعاب والتطبيقات</h2>
+
+{% for p in products %}
+<div class="card">
+<h3>{{ p.name }}</h3>
+<p>{{ p.category }}</p>
+<strong>{{ p.price }} ليرة سورية جديدة</strong>
+<form method="POST" action="/order/{{ p.id }}">
+<input name="player_id" placeholder="ID اللاعب أو الحساب" required>
+<button type="submit">اطلب الآن</button>
+</form>
+</div>
+{% else %}
+<p>سيتم إضافة المنتجات قريباً.</p>
+{% endfor %}
+</body>
+</html>
